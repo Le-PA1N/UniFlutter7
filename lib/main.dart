@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import './widgets/v3.dart';
+import 'package:provider/provider.dart';
+import 'providers/color_provider.dart';
+import 'widgets/v3.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,34 +12,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+    return ChangeNotifierProvider(
+      create: (_) => ColorProvider(),
+      child: MaterialApp(
+        title: 'RGB Color Picker',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+        ),
+        home: const V3(),
       ),
-      home: const V3(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-
-class _MyHomePageState extends State<MyHomePage> {
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-
     );
   }
 }
